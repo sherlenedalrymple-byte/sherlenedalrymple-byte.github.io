@@ -105,8 +105,19 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    if (params.get('email')) document.getElementById('emailInput').value = params.get('email');
-    if (params.get('uid')) document.getElementById('uidInput').value = params.get('uid');
+    const emailParam = params.get('email');
+    const uidParam = params.get('uid');
+    const planParam = (params.get('plan') || params.get('priceId') || params.get('price') || '').trim();
+
+    if (emailParam) document.getElementById('emailInput').value = emailParam;
+    if (uidParam) document.getElementById('uidInput').value = uidParam;
+
+    const priceMap = {
+      'solo_monthly': 'pri_01m847akfzp4rnkm1m1pgbnkw4',
+      'solo_lifetime': 'pri_01m847x8y1btzy1zacptnv1jn2',
+      'enterprise_lifetime': 'pri_01m84ss69zrk713341jf6eb795',
+      'enterprise_monthly': 'pri_01m84saq5d9jv8q51e1pexn5r9'
+    };
 
     Paddle.Initialize({
       token: 'live_6d1c9d033eb61a3a642d45e31d3',
@@ -137,6 +148,13 @@
         options.customData = { userId: uid };
       }
       Paddle.Checkout.open(options);
+    }
+
+    if (emailParam && planParam) {
+      const resolvedPriceId = priceMap[planParam.toLowerCase()] || planParam;
+      if (resolvedPriceId.startsWith('pri_')) {
+        setTimeout(() => startCheckout(resolvedPriceId), 250);
+      }
     }
   </script>
 </body>
