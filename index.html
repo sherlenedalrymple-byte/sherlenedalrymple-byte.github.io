@@ -1,10 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- =========================================================
+     INDEX: FREIGHT & PROFIT — PADDLE WEB CHECKOUT (index.html)
+     [01] Head & Paddle SDK
+     [02] Page & Button Styling
+     [03] Customer Account Inputs
+     [04] Plan Buttons (Enterprise Lifetime updated to $999.99)
+     [05] Legal Footer Links
+     [06] Paddle Checkout & Auto-Launch Script
+     ========================================================= -->
+
+<!-- [01] HEAD & PADDLE SDK -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Upgrade Freight &amp; Profit</title>
   <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
+  <!-- [02] PAGE & BUTTON STYLING -->
   <style>
     * { box-sizing: border-box; }
     body {
@@ -71,17 +84,20 @@
     .legal a { color: #facc15; text-decoration: none; margin: 0 6px; }
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <h2>Upgrade Freight &amp; Profit</h2>
     <p class="sub">Confirm your account email and ID below, then choose your plan to complete checkout.</p>
 
+    <!-- [03] CUSTOMER ACCOUNT INPUTS -->
     <label for="emailInput">App Account Email (Required)</label>
     <input id="emailInput" type="email" placeholder="you@example.com" required />
 
     <label for="uidInput">App Account ID / UID</label>
     <input id="uidInput" type="text" placeholder="Account ID" />
 
+    <!-- [04] PLAN BUTTONS -->
     <button class="plan-btn gold" onclick="startCheckout('pri_01m847akfzp4rnkm1m1pgbnkw4')">
       <span>Solo Business / Pro &middot; Monthly</span><span>$34.99 / mo</span>
     </button>
@@ -92,11 +108,12 @@
       <span>Enterprise / Team &middot; Monthly</span><span>$89.99 / mo</span>
     </button>
     <button class="plan-btn" onclick="startCheckout('pri_01m84ss69zrk713341jf6eb795')">
-      <span>Enterprise / Team &middot; Lifetime</span><span>$999.00 once</span>
+      <span>Enterprise / Team &middot; Lifetime</span><span>$999.99 once</span>
     </button>
 
     <div id="msg"></div>
 
+    <!-- [05] LEGAL FOOTER LINKS -->
     <div class="legal">
       <a href="https://www.freightandprofit.com/terms-of-service" target="_blank">Terms of Service</a> &middot;
       <a href="https://www.freightandprofit.com/privacy-policy" target="_blank">Privacy Policy</a> &middot;
@@ -104,6 +121,7 @@
     </div>
   </div>
 
+  <!-- [06] PADDLE CHECKOUT & AUTO-LAUNCH SCRIPT -->
   <script>
     const params = new URLSearchParams(window.location.search);
     const emailParam = params.get('email');
